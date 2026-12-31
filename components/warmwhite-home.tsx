@@ -486,17 +486,17 @@ export function WarmWhiteHome() {
         </div>
       </section>
 
-      {/* ─────────── 12월 전체 시간표 ─────────── */}
+      {/* ─────────── 1월 전체 시간표 ─────────── */}
       <section id="schedule" className="ww-wrap ww-sec">
         <div className="ww-sec-head">
-          <span className="ww-eyebrow">December timetable</span>
+          <span className="ww-eyebrow">January timetable</span>
           <h2>
             {TIMETABLE_LABEL}
             <br />
             전체 시간표
           </h2>
           <p className="ww-lead">
-            레벨 수업부터 밀롱가·낮밀롱가까지, 12월에 열리는 모든 수업입니다. 날짜가 적힌 것은 그
+            레벨 수업부터 밀롱가·낮밀롱가까지, 1월에 열리는 모든 수업입니다. 날짜가 적힌 것은 그
             기간에만 진행하는 반이에요.
           </p>
         </div>
@@ -532,7 +532,7 @@ export function WarmWhiteHome() {
         <figure className="ww-tt-img">
           <Image
             src="/images/schedule.png"
-            alt={`${TIMETABLE_LABEL} 엘땅고 강남본점 전체 수업 시간표 — 월 웰니스탱고, 수 시니어 탱고 전문가 과정, 토 밀롱가 ON`}
+            alt={`${TIMETABLE_LABEL} 엘땅고 강남본점 전체 수업 시간표 — 월 웰니스탱고, 수 크루즈_인텐시브·크루즈_초급, 일 Lv.1_초급 주말, 토 밀롱가 ON`}
             width={1654}
             height={1123}
             sizes="(max-width: 999px) 100vw, 1080px"
