@@ -1,7 +1,8 @@
 import Image from "next/image";
-import { TIMETABLE, TIMETABLE_LABEL } from "@/lib/timetable";
+import { TIMETABLE_LABEL } from "@/lib/timetable";
 import { HOME_FAQ } from "@/lib/home-faq";
 import { Link } from "@/i18n/navigation";
+import { TimetableBoard } from "./warmwhite-timetable-board";
 
 /** 확정된 링크·연락처 (2026-11-17 기준) */
 const BOOK_ONEDAY = "https://m.booking.naver.com/booking/6/bizes/1663050/items/8200234";
@@ -43,19 +44,19 @@ const STEPS = [
 /** 2027년 1월 개강 초급반 네 반 — 공식 반명·기간은 학원 2027년 1월 전체 시간표 기준, 순서는 /beginner 와 같이 일 → 수 저녁 → 수 낮 → 월 */
 const CLASSES: { name: string; time: string; time2?: string; for: string }[] = [
   {
-    name: "Lv.1_초급 주말",
+    name: "초급주말반",
     time: "일 17:00 – 18:30",
     for: "90분 · 1/3~1/24 · 3040 추천 · 태봉. 주말에 한 번, 제대로 배우고 싶은 분께.",
   },
   {
-    name: "Lv.1_초급 평일",
+    name: "평일 직장인반",
     time: "수 19:00 – 20:30",
     for: "90분 · 1/6~1/27 · 3040 직장인 · 태봉. 퇴근하고 오시는 분들이 가장 많은 반입니다.",
   },
   {
-    name: "크루즈_초급",
+    name: "크루즈 낮 초급반",
     time: "수 11:30 – 12:30",
-    for: "60분 · 1/6 개강 · 5060 낮반 · A·B홀 병행 운영(크루즈_인텐시브와 양쪽 홀 동시 진행, 홀 배정은 상황에 따라) · 겐샤이.",
+    for: "60분 · 1/6 개강 · 5060 낮반 · A·B홀 병행 운영(크루즈_인텐시브와 양쪽 홀 동시 진행, 홀 배정은 상황에 따라) · 유미&겐샤이.",
   },
   {
     name: "웰니스탱고_Lv.1",
@@ -292,7 +293,7 @@ export function WarmWhiteHome() {
           </h2>
           <p className="ww-lead">
             초급 정규반은 처음 시작하는 분들만 모여 4주 동안 같은 순서로 나갑니다. 2027년 1월은
-            Lv.1_초급 주말(일 17:00)·Lv.1_초급 평일(수 19:00)·크루즈_초급(수 11:30)·웰니스탱고_Lv.1(월
+            초급주말반(일 17:00)·평일 직장인반(수 19:00)·크루즈 낮 초급반(수 11:30)·웰니스탱고_Lv.1(월
             11:30) 네 반이 첫 주에 함께 열립니다. 원데이 체험은 90분 3만 원으로, 가볍게 해 보고
             결정하셔도 됩니다.
           </p>
@@ -329,7 +330,7 @@ export function WarmWhiteHome() {
               >
                 네이버 예약
               </a>
-              으로도 확인하실 수 있습니다. 수요일 11:30 크루즈_초급(60분)은 같은 시간
+              으로도 확인하실 수 있습니다. 수요일 11:30 크루즈 낮 초급반(60분 · 유미&겐샤이)은 같은 시간
               크루즈_인텐시브(80분)와 A·B홀 병행 운영(양쪽 홀 동시 진행, 홀 배정은 상황에 따라)으로 진행됩니다.
             </p>
             <a className="ww-btn" href={BOOK_BEGINNER} target="_blank" rel="noopener noreferrer" style={{ marginTop: 16 }}>
@@ -496,33 +497,17 @@ export function WarmWhiteHome() {
             전체 시간표
           </h2>
           <p className="ww-lead">
-            레벨 수업부터 밀롱가·낮밀롱가까지, 1월에 열리는 모든 수업입니다. 날짜가 적힌 것은 그
+            레벨 수업부터 밀롱가·낮밀롱가까지, 1월에 열리는 모든 수업입니다. 수업 칸을 누르면
+            선택되고, 고른 반을 모아 <b>정규과정 신청하기</b>로 바로 이어집니다. 날짜가 적힌 것은 그
             기간에만 진행하는 반이에요.
           </p>
         </div>
 
-        <div className="ww-tt-grid">
-          {TIMETABLE.map((d) => (
-            <div key={d.day} className="ww-tt-day">
-              <h3>
-                {d.day}
-                <span>{d.en}</span>
-              </h3>
-              <ul>
-                {d.items.map((it) => (
-                  <li key={`${it.t}-${it.name}`} className="ww-tt-item">
-                    <span className="t">{it.t}</span>
-                    <span className="n">{it.name}</span>
-                    {it.note ? <span className="d">{it.note}</span> : null}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <TimetableBoard />
 
         <p className="ww-note" style={{ marginTop: 18 }}>
-          수업은 각 50~90분이며 시각은 시작 시간입니다. 수강신청과 문의는 안심번호{" "}
+          수업은 각 50~90분이며 시각은 시작 시간입니다. 수업 칸 선택은 <b>정규과정(초급 정규반)</b> 네이버
+          예약으로 이어지고, 그 밖의 반 문의는 안심번호{" "}
           <a href={TEL} style={{ color: "var(--ww-point)" }}>
             0507-1404-9899
           </a>
@@ -532,12 +517,15 @@ export function WarmWhiteHome() {
         <figure className="ww-tt-img">
           <Image
             src="/images/schedule.png"
-            alt={`${TIMETABLE_LABEL} 엘땅고 강남본점 전체 수업 시간표 — 월 웰니스탱고, 수 크루즈_인텐시브·크루즈_초급, 일 Lv.1_초급 주말, 토 밀롱가 ON`}
-            width={1654}
-            height={1123}
+            alt={`${TIMETABLE_LABEL} 엘땅고 강남본점 전체 수업 시간표 — 월 웰니스탱고, 수 크루즈_인텐시브·크루즈 낮 초급반, 토 불꽃쁘락·밀롱가 ON, 일 초급주말반`}
+            width={4800}
+            height={3200}
             sizes="(max-width: 999px) 100vw, 1080px"
           />
-          <figcaption>다음카페 [엘땅고]에 올린 {TIMETABLE_LABEL} 시간표 · 대관 및 수업문의 0507-1404-9899</figcaption>
+          <figcaption>
+            저장·공유용 이미지 — 다음카페 [엘땅고]에 올린 {TIMETABLE_LABEL} 시간표 · 대관 및 수업문의
+            0507-1404-9899
+          </figcaption>
         </figure>
       </section>
 

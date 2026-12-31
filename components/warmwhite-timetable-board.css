@@ -1,0 +1,874 @@
+/* ============================================================
+   2027년 1월 전체 시간표 — 럭셔리 v2 인터랙티브 보드
+   포스터(public/images/schedule.png · 2027-01-timetable-luxury-v2.png)의
+   팔레트와 구성을 웹 보드로 옮겼다.
+   딥 그린 #0F3D31 · 웜 아이보리 #F6F3EB/#F7F4EC · 골드 #B89B5E · 버건디 #7A3227 ·
+   그레이세이지 #EEF1EC · 밀롱가 베이지 #EFEAE0
+   선택자 전부 .ww-tb 아래로 스코프한다.
+   ============================================================ */
+
+.ww-tb {
+  --tb-green: #0f3d31;
+  --tb-green-deep: #0b2f26;
+  --tb-ivory: #f6f3eb;
+  --tb-paper: #fffdf8;
+  --tb-sage: #eef1ec;
+  --tb-beige: #efeae0;
+  --tb-gold: #b89b5e;
+  --tb-gold-deep: #8a6c2f;
+  --tb-gold-soft: #e2c88c;
+  --tb-burgundy: #7a3227;
+  --tb-ink: #172420;
+  --tb-muted: #5f6660;
+  --tb-hair: #e2d8c0;
+  position: relative;
+  margin-top: 26px;
+  font-family: var(--ww-face);
+  color: var(--tb-ink);
+}
+
+/* ── 보드 머리 (포스터의 딥 그린 띠) ── */
+.ww-tb-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 12px;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(180deg, #124639 0%, #0f3d31 100%);
+  color: #f7f4ec;
+}
+
+.ww-tb-head-l {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.ww-tb-brand {
+  font-family: var(--font-serif), "Playfair Display", Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #fbf8f0;
+}
+
+.ww-tb-month {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #f2ecdc;
+}
+
+.ww-tb-tel {
+  flex: 0 0 auto;
+  font-family: var(--font-serif), "Playfair Display", Georgia, serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--tb-gold-soft);
+}
+
+/* ── 선택 바 — /wellness 의 pick-bar 처럼 스크롤해도 위에 붙는다 ── */
+.ww-tb-bar {
+  position: sticky;
+  top: 56px;
+  z-index: 30;
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(184, 155, 94, 0.55);
+  border-radius: 12px;
+  background: rgba(11, 47, 38, 0.96);
+  color: #f7f4ec;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 26px -18px rgba(0, 0, 0, 0.85);
+}
+
+.ww-tb-bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.ww-tb-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f3eedf;
+}
+
+.ww-tb-count b {
+  margin: 0 2px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--tb-gold-soft);
+}
+
+.ww-tb-count em {
+  margin-left: 5px;
+  font-size: 11.5px;
+  font-style: normal;
+  font-weight: 500;
+  color: #aebbb3;
+}
+
+.ww-tb-bar-act {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.ww-tb-clear {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid rgba(247, 244, 236, 0.35);
+  border-radius: 9px;
+  background: transparent;
+  color: #f3eedf;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ww-tb-clear:hover {
+  border-color: rgba(226, 200, 140, 0.9);
+  color: #f6e7c2;
+}
+
+.ww-tb-apply {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 9px;
+  background: var(--tb-gold);
+  color: #1c1608;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.ww-tb-apply:hover {
+  background: #c9ad70;
+}
+
+.ww-tb-apply.is-off {
+  background: rgba(184, 155, 94, 0.22);
+  color: rgba(247, 244, 236, 0.5);
+  cursor: default;
+}
+
+.ww-tb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ww-tb-chips li {
+  display: block;
+}
+
+.ww-tb-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 4px 10px 4px 11px;
+  border: 1px solid rgba(184, 155, 94, 0.55);
+  border-radius: 999px;
+  background: rgba(247, 244, 236, 0.1);
+  color: #f4efe0;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ww-tb-chips button b {
+  font-weight: 700;
+  color: var(--tb-gold-soft);
+}
+
+.ww-tb-chips button span {
+  margin-left: 1px;
+  font-size: 12px;
+  color: #c9d3cd;
+}
+
+.ww-tb-hint {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #bcc8c0;
+}
+
+/* ── 보드 본문 — 웜 아이보리 ── */
+.ww-tb-board {
+  padding: 12px 12px 16px;
+  border: 1px solid #e5dcc6;
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  background: var(--tb-ivory);
+}
+
+.ww-tb-no {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #9b8b62;
+  font-variant-numeric: tabular-nums;
+}
+
+.ww-tb-en {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #8a6c2f;
+}
+
+.ww-tb-day {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tb-green);
+}
+
+/* 데스크톱 요일 머리 */
+.ww-tb-headrow {
+  display: none;
+}
+
+.ww-tb-colhead {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+  padding: 2px 2px 6px;
+}
+
+.ww-tb-bands {
+  display: block;
+}
+
+.ww-tb-band {
+  margin-top: 4px;
+}
+
+.ww-tb-bandhead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--tb-gold-deep);
+}
+
+.ww-tb-bandhead span {
+  font-family: var(--font-serif), "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: #8a6c2f;
+}
+
+.ww-tb-bandhead i {
+  flex: 1;
+  height: 1px;
+  background: var(--tb-hair);
+}
+
+/* 모바일: 요일 탭 — 390px에서 7요일이 한 줄에 다 들어오게 같은 폭으로 나눈다 */
+.ww-tb-tabs {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0 -2px;
+  padding: 2px 2px 8px;
+}
+
+.ww-tb-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
+  min-height: 54px;
+  margin: 0;
+  padding: 5px 2px 6px;
+  border: 1px solid #e0d6bf;
+  border-radius: 11px;
+  background: var(--tb-paper);
+  color: var(--tb-green);
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ww-tb-tab .ww-tb-no {
+  font-size: 8.5px;
+  color: #9b8b62;
+}
+
+.ww-tb-tab b {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--tb-green);
+}
+
+.ww-tb-tab .ww-tb-en {
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.ww-tb-tab.is-on {
+  border-color: var(--tb-green);
+  background: var(--tb-green);
+}
+
+.ww-tb-tab.is-on b {
+  color: #f7f4ec;
+}
+
+.ww-tb-tab.is-on .ww-tb-no {
+  color: var(--tb-gold-soft);
+}
+
+.ww-tb-tab.is-on .ww-tb-en {
+  color: #c2cfc8;
+}
+
+.ww-tb-tabdot {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--tb-gold);
+  color: #1c1608;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 15px;
+  text-align: center;
+}
+
+/* 모바일: 한 요일씩만 보인다 */
+.ww-tb-grid {
+  display: block;
+}
+
+.ww-tb-col {
+  display: none;
+}
+
+.ww-tb-col.is-current {
+  display: block;
+}
+
+.ww-tb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── 수업 칸 — 카드 전체가 누르는 면 ── */
+.ww-tb-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 11px 13px 12px;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  background: var(--tb-paper);
+  color: var(--tb-ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease,
+    background 0.15s ease;
+}
+
+.ww-tb-card--sage {
+  background: var(--tb-sage);
+}
+
+.ww-tb-card--beige {
+  background: var(--tb-beige);
+}
+
+.ww-tb-card--green {
+  background: var(--tb-green);
+  color: #f7f4ec;
+}
+
+.ww-tb-card:hover {
+  border-color: rgba(184, 155, 94, 0.85);
+}
+
+.ww-tb-card:active {
+  transform: scale(0.995);
+}
+
+.ww-tb-card:focus-visible {
+  outline: 2px solid var(--tb-gold);
+  outline-offset: 2px;
+}
+
+/* 고른 칸 — 골드 테두리 + 체크 */
+.ww-tb-card.is-on {
+  border-color: var(--tb-gold);
+  box-shadow: 0 0 0 2px rgba(184, 155, 94, 0.35), 0 12px 22px -16px rgba(122, 50, 39, 0.7);
+}
+
+.ww-tb-card--plain.is-on {
+  background: #fcf5e4;
+}
+
+.ww-tb-card--sage.is-on {
+  background: #f5f3e3;
+}
+
+.ww-tb-card--green.is-on {
+  background: var(--tb-green-deep);
+}
+
+.ww-tb-card--beige.is-on {
+  background: #f3e9d2;
+}
+
+.ww-tb-cardtop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 17px;
+}
+
+.ww-tb-date {
+  margin-right: auto;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--tb-gold-deep);
+  white-space: nowrap;
+}
+
+.ww-tb-tag {
+  margin-right: auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--tb-burgundy);
+}
+
+.ww-tb-tag--serif {
+  font-family: var(--font-serif), "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.ww-tb-card--green .ww-tb-date,
+.ww-tb-card--green .ww-tb-tag {
+  color: var(--tb-gold-soft);
+}
+
+.ww-tb-span {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+  color: var(--tb-gold-deep);
+}
+
+.ww-tb-card--beige .ww-tb-span {
+  color: var(--tb-burgundy);
+}
+
+.ww-tb-card--green .ww-tb-span {
+  color: var(--tb-gold-soft);
+}
+
+.ww-tb-check {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: var(--tb-gold);
+  color: #1c1608;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ww-tb-card.is-on .ww-tb-check {
+  display: inline-flex;
+}
+
+.ww-tb-clock {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  color: var(--tb-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ww-tb-clock em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--tb-muted);
+}
+
+.ww-tb-card--green .ww-tb-clock {
+  color: #f6e7bf;
+}
+
+.ww-tb-card--green .ww-tb-clock em {
+  color: #c9d6cf;
+}
+
+.ww-tb-clock--big {
+  margin: 3px 0 3px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.2;
+  color: var(--tb-burgundy);
+}
+
+.ww-tb-card--beige .ww-tb-clock--big {
+  color: var(--tb-burgundy);
+}
+
+.ww-tb-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: var(--tb-ink);
+  overflow-wrap: anywhere;
+}
+
+.ww-tb-card--green .ww-tb-name {
+  color: #fbf7ea;
+}
+
+.ww-tb-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.ww-tb-who {
+  display: block;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--tb-muted);
+}
+
+.ww-tb-card--green .ww-tb-who {
+  color: #cdd9d2;
+}
+
+.ww-tb-badge {
+  flex: 0 0 auto;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #d9c187;
+}
+
+/* 밀롱가 카드 두 줄 */
+.ww-tb-mrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 4px 0;
+  border-top: 1px solid rgba(122, 50, 39, 0.16);
+}
+
+.ww-tb-mrow em {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border: 1px solid rgba(122, 50, 39, 0.45);
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--tb-burgundy);
+  white-space: nowrap;
+}
+
+.ww-tb-mrow b {
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--tb-burgundy);
+  overflow-wrap: anywhere;
+}
+
+.ww-tb-card--beige .ww-tb-who {
+  margin-top: 2px;
+  color: var(--tb-burgundy);
+}
+
+/* ── 포스터 아래 띠 — 색 범례와 주소 ── */
+.ww-tb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 10px 14px;
+  border-radius: 0 0 14px 14px;
+  background: var(--tb-green);
+  color: #d9d2bd;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.ww-tb-lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.ww-tb-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid rgba(247, 244, 236, 0.35);
+}
+
+.ww-tb-dot--green {
+  background: var(--tb-green);
+}
+
+.ww-tb-dot--sage {
+  background: var(--tb-sage);
+}
+
+.ww-tb-dot--beige {
+  background: var(--tb-beige);
+}
+
+.ww-tb-addr {
+  margin-left: auto;
+  color: #cfc7ae;
+}
+
+/* 모바일·작은 태블릿: 고른 요일에 수업이 없는 밴드(예: 화요일 낮)는 접는다 */
+@media (max-width: 1179px) {
+  .ww-tb-band.is-blank {
+    display: none;
+  }
+
+  /* 선택 바를 한 줄로 줄인다 — 전체 개수는 데스크톱에서만 */
+  .ww-tb-count em {
+    display: none;
+  }
+
+  .ww-tb-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ww-tb-chips::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* 헤더가 68px 로 높아지는 1000px 이상에서는 선택 바도 그만큼 내려 붙는다 */
+@media (min-width: 1000px) {
+  .ww-tb-bar {
+    top: 68px;
+    padding: 10px 14px;
+  }
+}
+
+/* ============================================================
+   데스크톱 — 월~일 7열 보드 (토요일은 2열, 일요일은 조금 넓게)
+   1180px 미만은 7열이 좁아 글자가 꺾여서 요일 탭(모바일형)을 쓴다.
+   ============================================================ */
+@media (min-width: 1180px) {
+  .ww-tb-head {
+    padding: 16px 20px 14px;
+  }
+
+  .ww-tb-brand {
+    font-size: 17px;
+  }
+
+  .ww-tb-month {
+    font-size: 15px;
+  }
+
+  .ww-tb-tel {
+    font-size: 15px;
+  }
+
+  .ww-tb-board {
+    padding: 14px 16px 20px;
+  }
+
+  .ww-tb-tabs {
+    display: none;
+  }
+
+  .ww-tb-headrow {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 2fr) minmax(0, 1.2fr);
+    gap: 8px;
+    padding-bottom: 2px;
+  }
+
+  .ww-tb-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 2fr) minmax(0, 1.2fr);
+    gap: 8px;
+    align-items: start;
+  }
+
+  .ww-tb-col {
+    display: block;
+    min-width: 0;
+  }
+
+  .ww-tb-bandhead {
+    padding: 6px 2px 7px;
+  }
+
+  .ww-tb-list--sat {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .ww-tb-card {
+    padding: 8px 9px 9px;
+    gap: 2px;
+    border-radius: 10px;
+  }
+
+  .ww-tb-cardtop {
+    min-height: 15px;
+    gap: 4px;
+  }
+
+  .ww-tb-date {
+    font-size: 9.5px;
+  }
+
+  .ww-tb-tag {
+    font-size: 9.5px;
+  }
+
+  .ww-tb-tag--serif {
+    font-size: 11px;
+  }
+
+  .ww-tb-span {
+    padding: 0 5px;
+    font-size: 9px;
+  }
+
+  .ww-tb-check {
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+  }
+
+  .ww-tb-clock {
+    font-size: 10.5px;
+  }
+
+  .ww-tb-clock--big {
+    font-size: 17px;
+    margin: 4px 0 5px;
+  }
+
+  .ww-tb-name {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .ww-tb-who {
+    font-size: 10px;
+  }
+
+  .ww-tb-badge {
+    font-size: 9.5px;
+  }
+
+  .ww-tb-mrow em {
+    font-size: 9px;
+    padding: 0 5px;
+  }
+
+  .ww-tb-mrow b {
+    font-size: 12.5px;
+  }
+
+  .ww-tb-legend {
+    padding: 11px 20px;
+  }
+}
+
+/* 넓은 화면에서는 보드만 살짝 넓혀 7열 글씨를 키운다(1180 → 1304px) */
+@media (min-width: 1400px) {
+  .ww-tb {
+    width: calc(100% + 220px);
+    margin-left: -110px;
+  }
+}
