@@ -1,4 +1,5 @@
-import Markdown, { type Components } from "react-markdown";
+import { isValidElement, type ComponentProps } from "react";
+import Markdown, { type Components, type ExtraProps } from "react-markdown";
 import remarkGfm from "remark-gfm";
 /**
  * 칼럼 본문 렌더러 (AEO v5)
@@ -13,6 +14,24 @@ import remarkGfm from "remark-gfm";
  *
  * 사용법은 README 의 4번(칼럼 본문) 참고.
  */
+function BlogImage({ src, alt, title }: ComponentProps<"img"> & ExtraProps) {
+  return (
+    <figure className="my-7">
+      <img
+        src={typeof src === "string" ? src : ""}
+        alt={alt ?? ""}
+        loading="lazy"
+        className="w-full rounded-xl border border-border/30"
+      />
+      {(title || alt) && (
+        <figcaption className="mt-2 text-xs leading-relaxed text-muted-foreground">
+          {title ?? alt}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
 const components: Components = {
   h2: ({ children }) => (
     <h2 className="mb-4 mt-10 border-t border-border/30 pt-6 text-2xl font-bold leading-snug text-foreground first:mt-0 first:border-0 first:pt-0">
@@ -22,7 +41,23 @@ const components: Components = {
   h3: ({ children }) => (
     <h3 className="mb-3 mt-8 text-lg font-semibold text-foreground">{children}</h3>
   ),
-  p: ({ children }) => <p className="my-4 leading-relaxed">{children}</p>,
+  p: ({ children }) => {
+    // 이미지 한 장만 있는 문단은 <p> 로 감싸지 않는다. <p><figure/></p> 는 HTML 중첩 규칙
+    // 위반이라 브라우저가 figure 를 밖으로 옮기고, 서버 HTML 과 클라이언트 DOM 이 어긋나
+    // 하이드레이션 오류(React #418)가 난다.
+    const nodes = Array.isArray(children) ? children : [children];
+    const meaningful = nodes.filter(
+      (node) => !(typeof node === "string" && node.trim() === ""),
+    );
+    if (
+      meaningful.length === 1 &&
+      isValidElement(meaningful[0]) &&
+      meaningful[0].type === BlogImage
+    ) {
+      return <>{meaningful[0]}</>;
+    }
+    return <p className="my-4 leading-relaxed">{children}</p>;
+  },
   ul: ({ children }) => <ul className="my-4 list-disc space-y-2 pl-6">{children}</ul>,
   ol: ({ children }) => <ol className="my-4 list-decimal space-y-2 pl-6">{children}</ol>,
   li: ({ children }) => <li className="leading-relaxed">{children}</li>,
@@ -56,22 +91,7 @@ const components: Components = {
       </a>
     );
   },
-  img: ({ src, alt, title }) => (
-    <figure className="my-7">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={typeof src === "string" ? src : ""}
-        alt={alt ?? ""}
-        loading="lazy"
-        className="w-full rounded-xl border border-border/30"
-      />
-      {(title || alt) && (
-        <figcaption className="mt-2 text-xs leading-relaxed text-muted-foreground">
-          {title ?? alt}
-        </figcaption>
-      )}
-    </figure>
-  ),
+  img: BlogImage,
   table: ({ children }) => (
     <div className="my-6 overflow-x-auto rounded-xl border border-border/30">
       <table className="w-full min-w-[520px] border-collapse text-sm">{children}</table>

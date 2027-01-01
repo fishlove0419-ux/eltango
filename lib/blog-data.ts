@@ -19,6 +19,16 @@ export interface BlogPost {
 /** 슬러그·발행일·CTA·관련 글. 본문은 messages/{locale}.json 의 blog.posts[slug] 에 있습니다. */
 const blogPostSeeds = [
   {
+    slug: "younger-body-line-tanguera-fish",
+    date: "2027-01-01",
+    cta: "form",
+    related: [
+      "tanguera-oneday-35000-vs-30000",
+      "tango-level-2-4-after-beginner",
+      "office-workers-posture-tango-wellness",
+    ],
+  },
+  {
     slug: "seoul-tango-academy-criteria-2027-01",
     date: "2026-12-25",
     cta: "form",
